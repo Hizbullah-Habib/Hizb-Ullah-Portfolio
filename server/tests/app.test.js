@@ -1,14 +1,23 @@
-
 import { after, before, describe, it } from "node:test";
 import assert from "node:assert/strict";
 
-import app from "../src/app.js";
+import { createApp } from "../src/app.js";
 
 describe("Portfolio API", () => {
   let server;
   let baseUrl;
+  let receivedContact;
+  let app;
+
+  const fakeEmailService = async (contact) => {
+    receivedContact = contact;
+    return { id: "test-email-id" };
+  };
 
   before(async () => {
+    receivedContact = null;
+    app = createApp({ emailService: fakeEmailService });
+
     server = app.listen(0, "127.0.0.1");
 
     await new Promise((resolve, reject) => {
@@ -118,7 +127,7 @@ describe("Portfolio API", () => {
 
   // Contact API Tests
 
-  it("should accept valid contact data", async () => {
+  it("should send an email for valid contact data", async () => {
     const response = await fetch(`${baseUrl}/api/v1/contact`, {
       method: "POST",
       headers: {
@@ -138,9 +147,68 @@ describe("Portfolio API", () => {
     assert.equal(result.success, true);
     assert.equal(
       result.message,
-      "Contact request validated successfully.",
+      "Your message has been sent successfully.",
     );
     assert.equal(result.data.received, true);
+    assert.equal(result.data.emailId, "test-email-id");
+
+    assert.deepEqual(receivedContact, {
+      name: "Hizb Ullah",
+      email: "hizb@example.com",
+      subject: "Project Inquiry",
+      message: "I would like to discuss a software project.",
+    });
+  });
+
+  it("should handle email service failures", async () => {
+    const failingApp = createApp({
+      emailService: async () => {
+        throw new Error("Simulated email failure.");
+      },
+    });
+
+    const failingServer = failingApp.listen(0, "127.0.0.1");
+
+    await new Promise((resolve, reject) => {
+      failingServer.once("listening", resolve);
+      failingServer.once("error", reject);
+    });
+
+    const address = failingServer.address();
+
+    try {
+      const response = await fetch(
+        `http://127.0.0.1:${address.port}/api/v1/contact`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            name: "Hizb Ullah",
+            email: "hizb@example.com",
+            subject: "Project Inquiry",
+            message: "I would like to discuss a software project.",
+          }),
+        },
+      );
+
+      const result = await response.json();
+
+      assert.equal(response.status, 500);
+      assert.equal(result.success, false);
+      assert.equal(
+        result.message,
+        "An unexpected server error occurred.",
+      );
+    } finally {
+      await new Promise((resolve, reject) => {
+        failingServer.close((error) => {
+          if (error) reject(error);
+          else resolve();
+        });
+      });
+    }
   });
 
   it("should reject an invalid contact email", async () => {
@@ -204,5 +272,7 @@ describe("Portfolio API", () => {
 
     assert.equal(response.status, 200);
     assert.equal(result.success, true);
+    assert.equal(receivedContact.name, "Hizb Ullah");
+    assert.equal(receivedContact.email, "hizb@example.com");
   });
 });
