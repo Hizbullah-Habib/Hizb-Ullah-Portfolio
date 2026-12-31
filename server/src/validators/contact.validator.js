@@ -24,5 +24,6 @@ export const contactSchema = z.object({
     .trim()
     .min(10, "Message must contain at least 10 characters.")
     .max(2000, "Message cannot exceed 2000 characters."),
-});
 
+  website: z.string().trim().max(200).optional(),
+});

@@ -16,7 +16,12 @@ export const createApp = ({ emailService } = {}) => {
 
   app.use(
     cors({
-      origin: config.clientUrl,
+      origin: (origin, callback) => {
+        const isAllowedOrigin =
+          !origin || config.clientUrls.includes(origin);
+
+        callback(null, isAllowedOrigin);
+      },
       methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
       allowedHeaders: ["Content-Type", "Authorization"],
     }),

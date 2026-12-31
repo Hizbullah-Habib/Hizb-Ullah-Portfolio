@@ -92,6 +92,19 @@ describe("Portfolio API", () => {
       "http://localhost:5173",
     );
   });
+  it("should not grant CORS access to an untrusted frontend origin", async () => {
+    const response = await fetch(`${baseUrl}/api/health`, {
+      headers: {
+        Origin: "https://untrusted.example",
+      },
+    });
+
+    assert.equal(response.status, 200);
+    assert.equal(
+      response.headers.get("access-control-allow-origin"),
+      null,
+    );
+  });
 
   it("should reject JSON payloads larger than 10kb", async () => {
     const response = await fetch(`${baseUrl}/api/health`, {
@@ -160,6 +173,30 @@ describe("Portfolio API", () => {
     });
   });
 
+  it("should not send email when the honeypot field is filled", async () => {
+    receivedContact = null;
+
+    const response = await fetch(`${baseUrl}/api/v1/contact`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        name: "Bot User",
+        email: "bot@example.com",
+        subject: "Automated Submission",
+        message: "This is an automated spam submission test.",
+        website: "https://spam.example",
+      }),
+    });
+
+    const result = await response.json();
+
+    assert.equal(response.status, 200);
+    assert.equal(result.success, true);
+    assert.equal(result.data.received, true);
+    assert.equal(receivedContact, null);
+  });
   it("should handle email service failures", async () => {
     const failingApp = createApp({
       emailService: async () => {
@@ -275,4 +312,51 @@ describe("Portfolio API", () => {
     assert.equal(receivedContact.name, "Hizb Ullah");
     assert.equal(receivedContact.email, "hizb@example.com");
   });
+  it("should limit contact submissions to 10 requests per 15 minutes", async () => {
+    const rateLimitedApp = createApp({
+      emailService: async () => ({ id: "rate-limit-test-id" }),
+    });
+
+    const rateLimitedServer = rateLimitedApp.listen(0, "127.0.0.1");
+
+    await new Promise((resolve, reject) => {
+      rateLimitedServer.once("listening", resolve);
+      rateLimitedServer.once("error", reject);
+    });
+
+    const address = rateLimitedServer.address();
+    const rateLimitedUrl = `http://127.0.0.1:${address.port}/api/v1/contact`;
+
+    try {
+      const responses = await Promise.all(
+        Array.from({ length: 11 }, () =>
+          fetch(rateLimitedUrl, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              name: "Test User",
+              email: "test@example.com",
+              subject: "Rate Limit Test",
+              message: "Testing contact endpoint rate limiting.",
+            }),
+          }),
+        ),
+      );
+
+      const statuses = responses.map((response) => response.status);
+
+      assert.equal(statuses.filter((status) => status === 200).length, 10);
+      assert.equal(statuses.filter((status) => status === 429).length, 1);
+    } finally {
+      await new Promise((resolve, reject) => {
+        rateLimitedServer.close((error) => {
+          if (error) reject(error);
+          else resolve();
+        });
+      });
+    }
+  });
+
 });

@@ -27,3 +27,12 @@ dist-ssr
 
 src/*.backup*
 src/*.before-*
+
+# Backend environment variables
+server/.env
+server/.env.*
+!server/.env.example
+
+# Backend dependencies and generated files
+server/node_modules/
+server/coverage/
