@@ -1,6 +1,5 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import { motion } from 'framer-motion'
-import emailjs from '@emailjs/browser'
 import {
   FiGithub as Github,
   FiLinkedin as Linkedin,
@@ -13,6 +12,8 @@ import {
   FiStar as Sparkles,
 } from 'react-icons/fi'
 import './App.css'
+
+const CURRENT_YEAR = new Date().getFullYear()
 
 const navLinks = [
   'Home',
@@ -34,7 +35,7 @@ function Navbar() {
         <span>Hizb<span className="accent">.</span></span>
       </a>
 
-      <div className={`nav-links ${menuOpen ? 'active' : ''}`}>
+      <div id="mobile-navigation" className={`nav-links ${menuOpen ? 'active' : ''}`}>
         {navLinks.map((link) => (
           <a
             key={link}
@@ -44,6 +45,13 @@ function Navbar() {
             {link}
           </a>
         ))}
+        <a
+          href="#contact"
+          className="mobile-nav-contact"
+          onClick={() => setMenuOpen(false)}
+        >
+          Let's Talk <ArrowUpRight size={16} />
+        </a>
       </div>
 
       <a href="#contact" className="nav-contact">
@@ -54,6 +62,8 @@ function Navbar() {
         className="menu-toggle"
         onClick={() => setMenuOpen(!menuOpen)}
         aria-label="Toggle navigation"
+        aria-expanded={menuOpen}
+        aria-controls="mobile-navigation"
       >
         {menuOpen ? <X /> : <Menu />}
       </button>
@@ -85,15 +95,15 @@ function Hero() {
         <h2>
           Software Engineering Student
           <br />
-          <span>Full-Stack & Mobile App Developer</span>
+          <span>Full-Stack & Mobile Developer</span>
         </h2>
 
         <p className="hero-description">
-          I build modern web and mobile applications with a focus on
-          clean architecture, practical solutions, and user-friendly
-          experiences. Passionate about turning ideas into real-world
-          software.
-        </p>
+  I build modern web and mobile applications using React and Flutter,
+  while expanding my knowledge of Cloud Computing, Machine Learning
+  and Data Analytics. I enjoy turning practical ideas into useful
+  digital experiences through continuous learning and development.
+</p>
 
         <div className="location">
           <MapPin size={16} />
@@ -181,15 +191,20 @@ function Hero() {
           </div>
 
           <div className="tech-tags">
-            <span>React</span>
+            <span>React.js</span>
             <span>Flutter</span>
+            <span>Dart</span>
+            <span>Node.js</span>
             <span>Firebase</span>
+            <span>AWS</span>
+            <span>Python</span>
+            <span>Machine Learning</span>
+            <span>Power BI</span>
+            <span>Data Analytics</span>
           </div>
         </div>
 
-        <div className="floating-tag tag-one">React.js</div>
-        <div className="floating-tag tag-two">Flutter</div>
-        <div className="floating-tag tag-three">Node.js</div>
+
       </motion.div>
     </section>
   )
@@ -208,35 +223,40 @@ function AboutSection() {
 
       <div className="about-grid">
         <div className="about-main">
-          <h3>Building Ideas Into Digital Experiences</h3>
+  <h3>Building Ideas Into Digital Experiences</h3>
 
-          <p>
-            I am a 7th-semester Software Engineering student at
-            Sir Syed CASE Institute of Technology, Islamabad.
-            I enjoy developing web and mobile applications that
-            solve practical problems and provide meaningful user
-            experiences.
-          </p>
+  <p>
+    I am a 7th-semester Software Engineering student at
+    Sir Syed CASE Institute of Technology, Islamabad,
+    passionate about developing practical web and mobile
+    applications that deliver meaningful user experiences.
+  </p>
 
-          <p>
-            My development journey includes working with Flutter
-            and Dart for cross-platform mobile applications, as
-            well as React, JavaScript, Node.js and Express for
-            full-stack web development.
-          </p>
+  <p>
+    My development experience includes cross-platform mobile
+    development with Flutter and Dart, alongside full-stack
+    web development using React, JavaScript, Node.js and Express.js.
+  </p>
 
-          <p>
-            Through academic projects and virtual internships,
-            I have gained practical experience with databases,
-            Firebase, application architecture and software
-            development workflows. I am continuously learning
-            and improving my problem-solving skills.
-          </p>
-        </div>
+  <p>
+    Beyond application development, I am expanding my knowledge
+    of Cloud Computing, Machine Learning and Data Analytics through
+    structured training, including AWS Academy Cloud Foundations
+    and a Machine Learning and Data Analytics program.
+  </p>
 
-        <div className="about-details">
+  <p>
+    Through academic projects and virtual internships, I have
+    developed practical experience with databases, Firebase,
+    application architecture and modern software development
+    workflows. I am continuously improving my technical and
+    problem-solving skills.
+  </p>
+</div>
+
+<div className="about-details">
           <div className="about-detail-card">
-            <span className="detail-icon">🎓</span>
+            <span className="detail-icon">??</span>
             <div>
               <h4>Education</h4>
               <p>BS Software Engineering</p>
@@ -245,7 +265,7 @@ function AboutSection() {
           </div>
 
           <div className="about-detail-card">
-            <span className="detail-icon">💻</span>
+            <span className="detail-icon">??</span>
             <div>
               <h4>Development</h4>
               <p>Full-Stack & Mobile Apps</p>
@@ -254,7 +274,7 @@ function AboutSection() {
           </div>
 
           <div className="about-detail-card">
-            <span className="detail-icon">📍</span>
+            <span className="detail-icon">??</span>
             <div>
               <h4>Location</h4>
               <p>Islamabad, Pakistan</p>
@@ -274,7 +294,10 @@ function SkillsSection() {
     { number: "03", title: "Backend Development", skills: ["Node.js", "Express.js", "REST APIs"] },
     { number: "04", title: "Mobile Development", skills: ["Flutter", "Dart", "Kotlin"] },
     { number: "05", title: "Databases", skills: ["MySQL", "MongoDB", "Firebase", "Firestore"] },
-    { number: "06", title: "Tools & Technologies", skills: ["Git", "GitHub", "VS Code", "Android Studio", "Postman"] },
+    { number: "06", title: "Cloud Computing", skills: ["AWS Cloud Foundations", "Cloud Computing Concepts", "AWS Services Fundamentals"] },
+    { number: "07", title: "Machine Learning", skills: ["Machine Learning Fundamentals", "Python", "Google Colab", "RapidMiner", "Weka"] },
+    { number: "08", title: "Data Analytics & Visualization", skills: ["Power BI", "Tableau", "Data Visualization"] },
+    { number: "09", title: "Development Tools", skills: ["Git", "GitHub", "VS Code", "Android Studio", "Postman"] },
   ]
 
   return (
@@ -283,7 +306,7 @@ function SkillsSection() {
         <div className="skills-heading">
           <span className="section-label">WHAT I WORK WITH</span>
           <h2>Technical <span>Skills</span></h2>
-          <p>Technologies and tools I use to build web applications, mobile apps, and practical software solutions.</p>
+          <p>Technologies I use in application development, alongside tools and concepts I am exploring in cloud computing, machine learning and data analytics.</p>
         </div>
 
         <div className="skills-grid">
@@ -298,7 +321,7 @@ function SkillsSection() {
             >
               <div className="skill-card-top">
                 <span className="skill-number">{group.number}</span>
-                <span className="skill-indicator">✦</span>
+                <span className="skill-indicator">?</span>
               </div>
               <h3>{group.title}</h3>
               <div className="skill-tags">
@@ -339,6 +362,14 @@ function ExperienceSection() {
       company: "AWS Academy",
       description: "Completed foundational cloud training covering core cloud computing concepts and AWS services.",
       technologies: ["Cloud Computing", "AWS", "Cloud Infrastructure"],
+    },
+    {
+      type: "TRAINING",
+      date: "2026 · 3-month program + 5-day workshop",
+      role: "Machine Learning & Data Analytics Program",
+      company: "CloudSphereX",
+      description: "Completed a structured learning program covering introductory machine learning and data analytics concepts.",
+      technologies: ["Machine Learning", "Data Analytics", "Python", "Power BI"],
     },
   ]
 
@@ -393,64 +424,285 @@ function ExperienceSection() {
 }
 
 function ProjectsSection() {
+  const [selectedProject, setSelectedProject] = useState(null)
+
   const projects = [
     {
       name: "Earnova",
       category: "Mobile Application",
-      description: "A student-focused project marketplace featuring client, student and admin workflows, skill matching and Firebase-powered services.",
+      description: "A student-focused project marketplace connecting clients with student talent through role-based workflows and skill matching.",
       tech: ["Flutter", "Dart", "Firebase", "MVVM"],
       github: "https://github.com/Hizbullah-Habib/earnova-flutter",
       featured: true,
-      images: [
-        "/images/projects/earnova/login.png",
-        "/images/projects/earnova/login.png",
-        "/images/projects/earnova/project-details.png",
-        "/images/projects/earnova/student-profile.png",
+      image: "/images/projects/earnova/login.png",
+      gallery: [
+        { src: "/images/projects/earnova/login.png", alt: "Earnova login interface" },
+        { src: "/images/projects/earnova/project-details.png", alt: "Earnova project details" },
+        { src: "/images/projects/earnova/student-dashboard.png", alt: "Earnova student dashboard" },
+        { src: "/images/projects/earnova/student-profile.png", alt: "Earnova student profile" },
       ],
+      overview: "Earnova is a student-focused project marketplace concept built to connect clients who need project work with students looking to apply their technical skills.",
+      problem: "Students need opportunities to gain practical experience, while clients need a way to discover emerging talent and communicate project requirements.",
+      solution: "A cross-platform mobile application bringing client, student and admin workflows together, supported by Firebase services and a local skill-matching engine.",
+      features: [
+        "Role-based client, student and admin workflows.",
+        "Local skill-matching engine.",
+        "Firebase-powered authentication and database workflows.",
+        "Account deletion workflow.",
+        "Android App Bundle release preparation and policy documentation.",
+      ],
+      architecture: "Flutter and Dart with an MVVM-style project structure and Firebase-powered services.",
+      testing: "11 passing unit tests.",
     },
     {
       name: "Project Management Tool",
       category: "Full-Stack Web Application",
-      description: "A full-stack project management platform with user authentication, Kanban-based task organization and collaborative inline comments.",
+      description: "A collaborative project management platform with authentication, Kanban task tracking and inline comments.",
       tech: ["React", "Node.js", "Express.js", "MySQL"],
       github: "https://github.com/Hizbullah-Habib/CodeAlpha_ProjectManagementTool",
+      overview: "A full-stack project management application designed to organize project tasks and support collaboration.",
+      problem: "Project work can become difficult to organize when tasks, progress and team discussions are spread across different places.",
+      solution: "A web application combining task organization with collaborative project workflows.",
+      features: [
+        "User authentication.",
+        "Kanban-based task tracking.",
+        "Inline task comments.",
+        "React-based frontend.",
+        "Node.js and Express backend with MySQL.",
+      ],
+      architecture: "React frontend connected to a Node.js and Express backend with MySQL data storage.",
     },
     {
       name: "E-Commerce Store",
       category: "Web Application",
-      description: "A full-stack e-commerce application built with Node.js, Express and MySQL, demonstrating server-side development and database integration.",
+      description: "A full-stack e-commerce application demonstrating server-side development and relational database integration.",
       tech: ["Node.js", "Express.js", "MySQL", "JavaScript"],
       github: "https://github.com/Hizbullah-Habib/CodeAlpha_EcommerceStore",
+      overview: "A web-based e-commerce project built to practice full-stack development and database-driven application workflows.",
+      problem: "An online store needs a frontend experience supported by server-side application logic and structured data storage.",
+      solution: "A full-stack application using JavaScript, Express and MySQL.",
+      features: [
+        "Server-side application development.",
+        "Express.js backend.",
+        "MySQL database integration.",
+        "Frontend built with HTML, CSS and JavaScript.",
+      ],
+      architecture: "HTML, CSS and JavaScript frontend with Node.js, Express.js and MySQL.",
     },
     {
       name: "FitPulse",
       category: "Mobile Application",
-      description: "A fitness tracking application with daily step and calorie goals, workout logging, weekly activity charts and locally stored data.",
+      description: "A fitness tracker featuring daily activity goals, workout logging, weekly charts and locally stored data.",
       tech: ["Flutter", "Dart", "SharedPreferences"],
       github: "https://github.com/Hizbullah-Habib/CodeAlpha_FitnessTrackerApp",
+      overview: "FitPulse is a cross-platform fitness tracking application focused on personal activity monitoring.",
+      problem: "Users need a convenient way to keep track of everyday fitness goals and workout activity.",
+      solution: "A mobile application that brings daily goals, workout logging and weekly activity summaries together.",
+      features: [
+        "Daily step goals.",
+        "Daily calorie goals.",
+        "Workout logging.",
+        "Weekly activity charts.",
+        "Local data persistence with SharedPreferences.",
+      ],
+      architecture: "Flutter and Dart mobile application with local persistence using SharedPreferences.",
     },
     {
       name: "Flashcard Quiz App",
       category: "Mobile Application",
-      description: "An interactive flashcard learning application featuring card navigation and local create, read, update and delete operations.",
+      description: "An interactive learning application with flashcard navigation and local create, read, update and delete operations.",
       tech: ["Flutter", "Dart", "SharedPreferences"],
       github: "https://github.com/Hizbullah-Habib/CodeAlpha_FlashcardQuizApp",
+      overview: "A mobile flashcard application designed to support simple and interactive learning.",
+      problem: "Learners need a straightforward way to review question-and-answer cards and manage their learning content.",
+      solution: "An interactive flashcard interface with sequential navigation and local data management.",
+      features: [
+        "Interactive flashcard flipping.",
+        "Sequential card navigation.",
+        "Local create, read, update and delete operations.",
+        "Persistent local data storage.",
+      ],
+      architecture: "Flutter and Dart with SharedPreferences for local persistence.",
     },
     {
       name: "Social Media App",
       category: "Full-Stack Web Application",
-      description: "A full-stack social media application supporting user authentication, post management and comment-based interactions.",
+      description: "A full-stack social application supporting user authentication, posts and comment-based interactions.",
       tech: ["JavaScript", "Node.js", "Express.js", "MySQL"],
       github: "https://github.com/Hizbullah-Habib/CodeAlpha_SocialMediaApp",
+      overview: "A full-stack social media project focused on account-based interaction and user-generated content.",
+      problem: "Social applications need a way for users to manage accounts and interact through shared content.",
+      solution: "A web application built around authentication, post management and comments.",
+      features: [
+        "User authentication.",
+        "Post management.",
+        "Comment-based interactions.",
+        "Node.js and Express backend.",
+        "MySQL database integration.",
+      ],
+      architecture: "JavaScript application using Node.js, Express.js and MySQL.",
+    },
+    {
+      name: "Executive Sales Dashboard",
+      category: "Data Analytics Dashboard",
+      description: "A Power BI dashboard project focused on presenting executive sales information through visual reporting.",
+      tech: ["Power BI", "Data Analytics", "Data Visualization"],
+      github: null,
+      overview: "An executive sales dashboard developed using Power BI to present sales information in a visual reporting format.",
+      problem: "Business information can be difficult to review when it is presented without a clear visual reporting structure.",
+      solution: "A Power BI dashboard project focused on organizing sales information for executive-level review.",
+      features: [
+        "Executive-oriented sales reporting.",
+        "Visual presentation of sales information.",
+        "Power BI dashboard development.",
+      ],
+      architecture: "Power BI-based data visualization and reporting.",
     },
   ]
+
+  if (selectedProject) {
+    const project = selectedProject
+
+    return (
+      <section id="projects" className="projects-section project-detail-section">
+        <div className="section-container">
+          <button
+            className="detail-back-button"
+            onClick={() => {
+              setSelectedProject(null)
+              window.setTimeout(() => {
+                document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })
+              }, 50)
+            }}
+          >
+            ? Back to Projects
+          </button>
+
+          <motion.div
+            className="project-detail"
+            key={project.name}
+            initial={{ opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+          >
+            <div className="detail-hero">
+              <span className="section-label">PROJECT CASE STUDY</span>
+              <p className="detail-category">{project.category}</p>
+              <h2>{project.name}<span>.</span></h2>
+              <p className="detail-description">{project.description}</p>
+              <div className="detail-tech">
+                {project.tech.map((tech) => <span key={tech}>{tech}</span>)}
+              </div>
+            </div>
+
+            {project.gallery && (
+              <div className="detail-gallery">
+                {project.gallery.map((image) => (
+                  <figure key={image.src}>
+                    <img src={image.src} alt={image.alt} loading="lazy" />
+                    <figcaption>{image.alt}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            )}
+
+            <div className="detail-content-grid">
+              <article className="detail-main-content">
+                <div className="detail-block">
+                  <span>01 / OVERVIEW</span>
+                  <h3>Project Overview</h3>
+                  <p>{project.overview}</p>
+                </div>
+
+                <div className="detail-block">
+                  <span>02 / CHALLENGE</span>
+                  <h3>Problem Statement</h3>
+                  <p>{project.problem}</p>
+                </div>
+
+                <div className="detail-block">
+                  <span>03 / APPROACH</span>
+                  <h3>Solution</h3>
+                  <p>{project.solution}</p>
+                </div>
+
+                <div className="detail-block">
+                  <span>04 / IMPLEMENTATION</span>
+                  <h3>Key Features</h3>
+                  <ul>
+                    {project.features.map((feature) => (
+                      <li key={feature}>{feature}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="detail-block">
+                  <span>05 / ENGINEERING</span>
+                  <h3>Technology & Architecture</h3>
+                  <p>{project.architecture}</p>
+                </div>
+
+                {project.testing && (
+                  <div className="detail-block detail-testing">
+                    <span>06 / QUALITY</span>
+                    <h3>Testing & Quality</h3>
+                    <p>{project.testing}</p>
+                  </div>
+                )}
+              </article>
+
+              <aside className="detail-sidebar">
+                <div className="detail-sidebar-card">
+                  <span className="detail-sidebar-label">PROJECT</span>
+                  <h4>{project.name}</h4>
+                  <div className="detail-sidebar-divider"></div>
+                  <span className="detail-sidebar-label">CATEGORY</span>
+                  <p>{project.category}</p>
+                  <div className="detail-sidebar-divider"></div>
+                  <span className="detail-sidebar-label">TECHNOLOGIES</span>
+                  <div className="detail-sidebar-tech">
+                    {project.tech.map((tech) => <span key={tech}>{tech}</span>)}
+                  </div>
+                  {project.github && (
+                    <a href={project.github} target="_blank" rel="noreferrer" className="detail-github-button">
+                      <Github size={17} /> View Source Code <ArrowUpRight size={16} />
+                    </a>
+                  )}
+                </div>
+              </aside>
+            </div>
+
+            {project.github && (
+              <div className="detail-bottom">
+                <div>
+                  <span className="section-label">EXPLORE THE CODE</span>
+                  <h3>Interested in the implementation?</h3>
+                  <p>Visit the project repository to explore its source code.</p>
+                </div>
+                <a href={project.github} target="_blank" rel="noreferrer">
+                  GitHub Repository <ArrowUpRight size={17} />
+                </a>
+              </div>
+            )}
+
+            <button
+              className="detail-back-button detail-bottom-back"
+              onClick={() => setSelectedProject(null)}
+            >
+              ? Back to All Projects
+            </button>
+          </motion.div>
+        </div>
+      </section>
+    )
+  }
 
   return (
     <section id="projects" className="projects-section">
       <div className="section-container">
         <div className="projects-heading">
           <span className="section-label">SOME THINGS I'VE BUILT</span>
-          <h2>Featured <span>Projects</span></h2>
+          <h2>Selected <span>Projects</span></h2>
           <p>
             A selection of academic, personal and internship projects
             demonstrating my development experience.
@@ -462,29 +714,24 @@ function ProjectsSection() {
             <motion.article
               className={`project-card ${project.featured ? "project-featured" : ""}`}
               key={project.name}
-              initial={{ opacity: 0, y: 25 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: (index % 3) * 0.08 }}
             >
-              <div className={`project-visual ${project.featured ? "project-visual-gallery" : ""}`}>
+              <button
+                className={`project-visual ${project.featured ? "project-visual-gallery" : "project-placeholder"}`}
+                onClick={() => setSelectedProject(project)}
+                aria-label={`View ${project.name} case study`}
+              >
                 {project.featured ? (
-                  <div className="earnova-gallery">
-                    <img
-                      src="/images/projects/earnova/login.png"
-                      alt="Earnova login screen interface"
-                    />
-                  </div>
+                  <img src={project.image} alt="Earnova application preview" loading="lazy" />
                 ) : (
                   <span className="project-visual-icon">{"</>"}</span>
                 )}
-              </div>
-              {project.featured && (
-                <div className="project-featured-meta">
-                  <span className="featured-label">FEATURED PROJECT</span>
-                  <span className="featured-meta-text">Earnova · Mobile Application</span>
-                </div>
-              )}
+                {project.featured && <span className="featured-label">FEATURED PROJECT</span>}
+                <span className="project-image-overlay">Explore Project <ArrowUpRight size={17} /></span>
+              </button>
 
               <div className="project-content">
                 <span className="project-category">{project.category}</span>
@@ -492,27 +739,37 @@ function ProjectsSection() {
                 <p>{project.description}</p>
 
                 <div className="project-tags">
-                  {project.tech.map(tech => (
-                    <span key={tech}>{tech}</span>
-                  ))}
+                  {project.tech.map((tech) => <span key={tech}>{tech}</span>)}
                 </div>
 
                 <div className="project-links">
-                  <a href={project.github} target="_blank" rel="noreferrer">
-                    <Github size={17} />
-                    <span>Source Code</span>
-                    <ArrowUpRight size={15} />
-                  </a>
+                  {project.github && (
+                    <a href={project.github} target="_blank" rel="noreferrer">
+                      <Github size={17} /> Source Code <ArrowUpRight size={15} />
+                    </a>
+                  )}
+                  <button
+                    className="case-study-button"
+                    onClick={() => setSelectedProject(project)}
+                  >
+                    Case Study <ArrowUpRight size={15} />
+                  </button>
                 </div>
               </div>
             </motion.article>
           ))}
         </div>
+
+        <div className="projects-bottom-note">
+          <span>MORE PROJECTS & EXPERIMENTS</span>
+          <a href="https://github.com/Hizbullah-Habib" target="_blank" rel="noreferrer">
+            Explore my GitHub profile <ArrowUpRight size={16} />
+          </a>
+        </div>
       </div>
     </section>
   )
 }
-
 function CertificationsSection() {
   const certifications = [
     {
@@ -574,7 +831,7 @@ function CertificationsSection() {
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: index * 0.07 }}
             >
-              <div className="certification-icon">✧</div>
+              <div className="certification-icon">?</div>
               <span className="certification-type">{item.type}</span>
               <h3>{item.title}</h3>
               <h4>{item.issuer}</h4>
@@ -598,14 +855,14 @@ function ContactSection() {
       value: "hizbullahhabib371@gmail.com",
       detail: "Send me an email",
       link: "mailto:hizbullahhabib371@gmail.com",
-      icon: "✉",
+      icon: "?",
     },
     {
       label: "Phone",
       value: "+92 316 0531266",
       detail: "Let's have a conversation",
       link: "tel:+923160531266",
-      icon: "☎",
+      icon: "?",
     },
     {
       label: "LinkedIn",
@@ -619,7 +876,7 @@ function ContactSection() {
       value: "Explore my repositories",
       detail: "View my development work",
       link: "https://github.com/Hizbullah-Habib",
-      icon: "⌘",
+      icon: "?",
     },
   ]
 
@@ -631,25 +888,31 @@ function ContactSection() {
     const form = event.currentTarget
     const formData = new FormData(form)
 
-    const templateParams = {
+    const payload = {
       name: formData.get("name").trim(),
       email: formData.get("email").trim(),
+      subject: formData.get("subject").trim(),
       message: formData.get("message").trim(),
-      time: new Date().toLocaleString(),
+      website: formData.get("website")?.trim() || "",
     }
 
     setSending(true)
     setStatus({ type: "", message: "" })
 
     try {
-      await emailjs.send(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-        templateParams,
-        {
-          publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
-        }
-      )
+      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/v1/contact`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      })
+
+      const result = await response.json()
+
+      if (!response.ok) {
+        throw new Error(result.message || "Unable to send your message.")
+      }
 
       setStatus({
         type: "success",
@@ -658,7 +921,7 @@ function ContactSection() {
 
       form.reset()
     } catch (error) {
-      console.error("EmailJS error:", error?.status, error?.text, error)
+      console.error("Contact form error:", error)
 
       setStatus({
         type: "error",
@@ -699,6 +962,22 @@ function ContactSection() {
           </div>
 
           <form className="contact-form" onSubmit={handleSubmit}>
+            <input
+              type="text"
+              name="website"
+              tabIndex="-1"
+              autoComplete="off"
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                left: "-10000px",
+                width: "1px",
+                height: "1px",
+                opacity: 0,
+                pointerEvents: "none",
+              }}
+            />
+
             <div className="contact-form-row">
               <div className="contact-field">
                 <label htmlFor="contact-name">Your Name</label>
@@ -708,7 +987,7 @@ function ContactSection() {
                   name="name"
                   placeholder="Enter your name"
                   minLength="2"
-                  maxLength="100"
+                  maxLength="80"
                   autoComplete="name"
                   required
                 />
@@ -721,11 +1000,24 @@ function ContactSection() {
                   type="email"
                   name="email"
                   placeholder="you@example.com"
-                  maxLength="150"
+                  maxLength="254"
                   autoComplete="email"
                   required
                 />
               </div>
+            </div>
+
+            <div className="contact-field">
+              <label htmlFor="contact-subject">Subject</label>
+              <input
+                id="contact-subject"
+                type="text"
+                name="subject"
+                placeholder="What is this regarding?"
+                minLength="3"
+                maxLength="120"
+                required
+              />
             </div>
 
             <div className="contact-field">
@@ -736,7 +1028,7 @@ function ContactSection() {
                 placeholder="Tell me about your project or opportunity..."
                 rows="6"
                 minLength="10"
-                maxLength="4000"
+                maxLength="2000"
                 required
               />
             </div>
@@ -794,16 +1086,6 @@ function ContactSection() {
     </section>
   )
 }
-function PlaceholderSection({ id, title }) {
-  return (
-    <section id={id} className="placeholder-section section-container">
-      <p className="section-label">MORE ABOUT MY JOURNEY</p>
-      <h2>{title}</h2>
-      <p>Content coming soon.</p>
-    </section>
-  )
-}
-
 function App() {
   return (
     <>
@@ -828,7 +1110,7 @@ function App() {
           </a>
 
           <p>
-            © {new Date().getFullYear()} Hizb Ullah.
+            © {CURRENT_YEAR} Hizb Ullah.
             Crafted with React & passion.
           </p>
 
@@ -862,22 +1144,3 @@ function App() {
 }
 
 export default App
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

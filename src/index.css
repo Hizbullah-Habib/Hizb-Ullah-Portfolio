@@ -1,5 +1,22 @@
-
+﻿@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
+
+:root {
+  font-family: 'Inter', sans-serif;
+  color: #F5EACB;
+  background: #090805;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+  --bg-main: #090805;
+  --bg-section: #100F0B;
+  --bg-card: #17150F;
+  --gold: #D6B84C;
+  --gold-light: #F0D675;
+  --text-main: #F5EACB;
+  --text-muted: #A99F85;
+  --gold-border: rgba(214,184,76,0.22);
+}
 
 * {
   margin: 0;
@@ -7,17 +24,24 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg-main);
+  color: var(--text-main);
+  overflow-x: hidden;
 }
 
-body {
-  background: #080b14;
-  color: #f8fafc;
-  font-family: Inter, Arial, sans-serif;
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
 }
 
 ::selection {
-  background: #8b5cf6;
-  color: white;
+  background: var(--gold);
+  color: #090805;
 }
